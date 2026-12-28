@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nadia Batrisyia portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of a cybersecurity graduate, showing a secure mobile banking legacy app with real app screenshots, MobSF security results, an IEEE conference paper and WordPress plugins built during an IT internship. Deep cobalt design with phone mock-ups, a screen gallery and project cards. Also known as a CV website or personal site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#090c1a);--ink:light-dark(#0b0d14,#eef1fb);--mute:light-dark(#4a5068,#a6adc6);--co:#1240e0;--deep:#071047;--pale:light-dark(#eef2ff,#10173a);--line:light-dark(#d7ddf3,#252f5c);--card:light-dark(#fff,#0f1530);--link:light-dark(#1240e0,#8fa8ff);--ok:light-dark(#0b8a4a,#3fd68a);--warn:#e0a21a;--bad:#e5484d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4.2vw,46px);margin-bottom:14px;letter-spacing:-.01em}
+h3{font-size:19px}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:66ch;margin:0 0 32px;font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid currentColor;color:inherit}
+.btn.solid{background:#fff;color:var(--co);border-color:#fff}
+a:focus-visible,button:focus-visible{outline:3px solid #8fa8ff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:9;background:rgba(7,16,71,.92);backdrop-filter:blur(10px);color:#fff;padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
+nav b{font-family:"Space Grotesk",Inter,sans-serif;font-size:18px;flex:none}
+nav b i{font-style:normal;color:#8fa8ff}
+nav .scroll{display:flex;gap:22px;margin-left:auto;white-space:nowrap}
+nav .scroll a{color:#fff;text-decoration:none;opacity:.85;padding:14px 0}
+nav .scroll a:hover{opacity:1}
+@media(max-width:640px){nav b{display:none}nav .scroll{margin-left:0;gap:18px}}
+</style>
+<nav><div class="wrap"><b>Nadia<i>.</i></b><div class="scroll"><a href="#fyp">FYP</a><a href="#research">Research</a><a href="#work">Internship</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+
+<style>
+.hero{position:relative;color:#fff;background:radial-gradient(900px 500px at 85% 20%,#2f5bff 0,transparent 60%),radial-gradient(700px 500px at 0% 100%,#0c2bb0 0,transparent 60%),linear-gradient(160deg,#0a1a8f,#071047);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
+.who{display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 16px 6px 6px}
+.who img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:top}
+.who span{font-size:14px;line-height:1.3}
+.who small{display:block;opacity:.75;font-size:13px}
+.hero h1{font-size:clamp(38px,5.6vw,62px);margin:22px 0 18px;letter-spacing:-.02em}
+.hero p{font-size:17px;max-width:54ch;opacity:.9;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
+.roles li{font-size:14px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.12)}
+.stage{position:relative;height:min(560px,68vw);min-height:420px}
+.ph{position:absolute;width:min(250px,46%);border-radius:34px;padding:9px;background:#0b0f22;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 2px #2a3360}
+.ph img{border-radius:26px}
+.ph.a{left:6%;top:6%;transform:rotate(-6deg)}
+.ph.b{right:4%;top:16%;transform:rotate(5deg)}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;background:#fff;color:#0b0d14;font-weight:600;font-size:14px;border-radius:14px;padding:10px 14px;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.chip i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px}
+.chip.c1{left:0;bottom:12%}.chip.c1 i{background:var(--co)}
+.chip.c2{right:0;bottom:4%}.chip.c2 i{background:#1f9d55}
+.chip.c3{right:10%;top:0}.chip.c3 i{background:#7a5cff}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{height:460px}}
+@media(max-width:480px){.stage{height:380px;min-height:0}.chip{font-size:12px;padding:8px 10px}}
+</style>
+<header class="band hero"><div class="wrap">
+  <div>
+    <div class="who"><img src="img/me.jpg" alt="Portrait of Nurul Nadia Batrisyia"><span>Nurul Nadia Batrisyia Abdul Zaki<small>Cybersecurity Technology (Hons), UniKL</small></span></div>
+    <h1>I build secure apps and test them before attackers do.</h1>
+    <p>Cybersecurity graduate (Feb 2027) with real production experience: 15+ plugins running on a live e-commerce site, a secure banking legacy app that scored Grade A on MobSF, and a paper accepted for the IMCOM 2027 IEEE Proceedings.</p>
+    <div class="cta"><a class="btn solid" href="#fyp">See my work</a><a class="btn" href="#contact">Contact me</a></div>
+    <ul class="roles"><li>Junior SOC Analyst</li><li>Application Security</li><li>IT Executive</li></ul>
+  </div>
+  <div class="stage" aria-label="Screens from my Banking Legacy app">
+    <div class="ph a"><img src="img/login.jpg" alt="Banking Legacy app login screen"></div>
+    <div class="ph b"><img src="img/home.jpg" alt="Banking Legacy app home dashboard with bank assets and beneficiaries"></div>
+    <div class="chip c3"><i>256</i>AES-256 vault</div>
+    <div class="chip c1"><i>ID</i>eKYC verified</div>
+    <div class="chip c2"><i>A</i>MobSF 68 / 100</div>
+  </div>
+</div></header>
+
+<style>
+.figs{background:var(--deep);color:#fff;padding-block:clamp(28px,4vw,48px)}
+.figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.figs b{display:block;font:700 clamp(32px,4.4vw,50px)/1 "Space Grotesk",Inter,sans-serif;color:#9db3ff}
+.figs span{display:block;opacity:.8;margin-top:10px;font-size:15px}
+@media(max-width:760px){.figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="figs" aria-label="Key figures"><div class="wrap band" style="padding-block:0">
+  <div><b>15+</b><span>plugins live on a real e-commerce site</span></div>
+  <div><b>53→68</b><span>MobSF score, Grade B to Grade A</span></div>
+  <div><b>3→0</b><span>high-severity findings after my fixes</span></div>
+  <div><b>IEEE</b><span>paper accepted, IMCOM 2027</span></div>
+</div></section>
+
+<style>
+.gal{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;margin:0 0 12px}
+.gal figure{flex:0 0 min(230px,62vw);scroll-snap-align:start;margin:0}
+.gal .ph2{border-radius:28px;padding:8px;background:#0b0f22;box-shadow:0 16px 34px rgba(7,16,71,.25)}
+.gal img{border-radius:21px}
+.gal figcaption{margin-top:12px;font-size:15px}
+.gal figcaption b{display:block;font-family:"Space Grotesk",Inter,sans-serif}
+.gal figcaption span{color:var(--mute);font-size:14px}
+.galnav{display:flex;gap:10px;margin-bottom:40px}
+.galnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;padding:0;list-style:none}
+.tags li{background:var(--pale);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px)}
+.panel h3{margin-bottom:16px}
+.mob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:18px}
+.score{border-radius:16px;padding:18px;color:#fff}
+.score.b{background:linear-gradient(150deg,#c98a00,#e0a21a)}
+.score.a{background:linear-gradient(150deg,#0f7a40,#1f9d55)}
+.score small{display:block;opacity:.85;font-size:13px}
+.score b{display:block;font:700 44px/1 "Space Grotesk",Inter,sans-serif;margin:8px 0 4px}
+.score span{font-size:14px;font-weight:600}
+.sev{display:grid;grid-template-columns:90px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:14px;margin-bottom:10px}
+.bar{height:12px;background:var(--pale);border-radius:6px;position:relative;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.note{color:var(--mute);font-size:14px;margin:12px 0 0}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.steps li:last-child{border-bottom:0}
+.steps b{font:700 26px/1 "Space Grotesk",Inter,sans-serif;color:var(--link);text-align:center}
+.steps strong{display:block;font-weight:600}
+.steps span{color:var(--mute);font-size:14px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.links a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--co);color:#fff;font-weight:600;text-decoration:none}
+.links a.o{background:transparent;color:var(--link);border:2px solid var(--line)}
+</style>
+<section class="band" id="fyp"><div class="wrap">
+  <h2>Banking Legacy: a secure vault for credentials after death</h2>
+  <p class="lead">When an account holder passes away, families often can't reach their digital bank accounts, and assets stay frozen for months. My Final Year Project is an Android app that stores banking credentials securely and releases them only to a verified beneficiary.</p>
+  <div class="gal" id="gal"></div>
+  <div class="galnav"><button type="button" id="prev" aria-label="Previous screen">‹</button><button type="button" id="next" aria-label="Next screen">›</button></div>
+  <ul class="tags" style="margin-bottom:28px"><li>AES-256 encryption</li><li>SHA-256 hashing</li><li>Role-based access control</li><li>eKYC identity verification</li><li>Dead Man's Switch</li><li>OTP password reset</li><li>Flutter · Firebase · SQLite</li></ul>
+  <div class="grid2">
+    <div class="panel">
+      <h3>MobSF security scan, before and after my fixes</h3>
+      <div class="mob">
+        <div class="score b"><small>Before</small><b>53</b><span>Grade B · Medium risk</span></div>
+        <div class="score a"><small>After</small><b>68</b><span>Grade A · Low risk</span></div>
+      </div>
+      <div class="sev"><span>High</span><div class="bar"><i style="width:100%;background:var(--bad);opacity:.35"></i></div><span>3 → <b style="color:var(--ok)">0</b></span></div>
+      <div class="sev"><span>Medium</span><div class="bar"><i style="width:100%;background:var(--warn);opacity:.35"></i><i style="width:85%;background:var(--warn)"></i></div><span>13 → 11</span></div>
+      <div class="sev"><span>Secure</span><div class="bar"><i style="width:75%;background:var(--ok);opacity:.35"></i><i style="width:100%;background:var(--ok)"></i></div><span>3 → 4</span></div>
+      <p class="note">Static analysis of the Android build, scanned on 11 May 2026 before and after hardening.</p>
+    </div>
+    <div class="panel">
+      <h3>How I tested it</h3>
+      <ol class="steps">
+        <li><b>101</b><div><strong>Awareness survey</strong><span>Confirmed the problem statement</span></div></li>
+        <li><b>24</b><div><strong>OWASP Mobile Top 10 test cases</strong><span>Security tests on every core feature</span></div></li>
+        <li><b>2</b><div><strong>IT students, face to face</strong><span>Hands-on testing with technical feedback</span></div></li>
+        <li><b>1</b><div><strong>RHB banker as admin</strong><span>Expert review of the admin and verification flow</span></div></li>
+        <li><b>10</b><div><strong>Online UAT users</strong><span>Mean satisfaction 3.8 out of 5</span></div></li>
+      </ol>
+    </div>
+  </div>
+  <div class="links"><a href="https://drive.google.com/file/d/16vSn9YxJSD-wl3T87U3oRVuv8jxb6-so/view?usp=sharing">Watch the demo</a><a class="o" href="https://drive.google.com/file/d/1ztEiwPtYFvpbgX_Muytk2KCnysccaG46/view?usp=sharing">Read the report</a><a class="o" href="https://github.com/nadiabat25-cell/bankin_legacy">Code on GitHub</a></div>
+</div></section>
+
+<style>
+.paper{background:var(--pale)}
+.pcard{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.doc{background:var(--card);border-radius:18px;padding:clamp(24px,3vw,36px);box-shadow:0 20px 50px rgba(7,16,71,.12);border:1px solid var(--line)}
+.doc .badge{display:inline-block;background:var(--co);color:#fff;font-size:13px;font-weight:600;border-radius:999px;padding:5px 12px;margin-bottom:16px}
+.doc q{display:block;font:600 clamp(21px,2.6vw,28px)/1.28 "Space Grotesk",Inter,sans-serif;quotes:none}
+.doc p{color:var(--mute);margin:16px 0 0;font-size:15px}
+.paper ul{margin:0;padding:0;list-style:none}
+.paper li{padding:14px 0 14px 34px;border-bottom:1px solid var(--line);position:relative}
+.paper li::before{content:"✓";position:absolute;left:0;top:13px;width:22px;height:22px;border-radius:50%;background:var(--co);color:#fff;font-size:12px;display:grid;place-items:center}
+@media(max-width:860px){.pcard{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band paper" id="research"><div class="wrap">
+  <h2>Research accepted for IEEE IMCOM 2027</h2>
+  <div class="pcard">
+    <div class="doc"><span class="badge">Accepted · IEEE Proceedings</span><q>A Comparative Framework for Secure Digital Legacy Management: Case Studies of Banking and Social Media Systems</q><p>Second author of 6 · Universiti Kuala Lumpur · supervised by Assoc. Prof. Ts. Dr. Amna Saad</p><div class="links" style="margin-top:20px"><a href="https://drive.google.com/file/d/1qRlQiWtws7cR0cK1X7zJzI3GGmbd8_K6/view?usp=sharing">Read the paper</a></div></div>
+    <ul>
+      <li>Proposes the Secure Digital Legacy Comparative Framework (SDLCF), comparing systems on technical, security, operational, legal and user-centred dimensions.</li>
+      <li>I led the mobile banking case study, built on my FYP prototype; a fellow student led the social media case.</li>
+      <li>Finds the controls both need: MFA, encryption, RBAC, beneficiary verification and audit logging.</li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.meta li{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--mute)}
+.show{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:22px}
+.sc{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column}
+.sc .vis{background:linear-gradient(150deg,#0a1a8f,#1240e0);padding:22px;min-height:230px;display:grid;place-items:center}
+.sc .txt{padding:20px 22px 24px}
+.sc h3{margin-bottom:8px}
+.sc p{margin:0;color:var(--mute);font-size:15px}
+.mini{background:#fff;color:#0b0d14;border-radius:14px;padding:16px;width:100%;max-width:260px;box-shadow:0 16px 30px rgba(0,0,0,.3);font-size:13px}
+.mini h4{margin:0 0 10px;font:600 14px/1.2 Inter,sans-serif}
+.mini .f{border:1px solid #d7ddf3;border-radius:8px;padding:8px 10px;margin-bottom:8px;color:#4a5068;display:flex;justify-content:space-between}
+.mini .dots{letter-spacing:3px;color:#0b0d14}
+.mini .err{background:#fdecec;color:#b42318;border-radius:8px;padding:7px 10px;margin-bottom:8px;font-weight:500}
+.mini .go{background:#1240e0;color:#fff;border-radius:8px;padding:9px;text-align:center;font-weight:600}
+.mini .ok{background:#e7f7ee;color:#0b6b3a;border-radius:8px;padding:7px 10px;font-weight:500;margin-top:8px}
+.qr{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;width:84px;margin:0 auto 10px}
+.qr i{aspect-ratio:1;background:#0b0d14;border-radius:1px}.qr i.w{background:#fff}
+.bal{font:700 30px/1 "Space Grotesk",Inter,sans-serif;color:#1240e0;margin:4px 0 8px}
+.prog{height:8px;background:#eef2ff;border-radius:4px;overflow:hidden;margin-bottom:8px}.prog i{display:block;height:100%;width:62%;background:#1240e0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card)}
+.card h3{font-size:17px;margin-bottom:6px}
+.card p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.card small{display:inline-block;font-size:13px;font-weight:600;color:var(--link);background:var(--pale);border-radius:6px;padding:4px 9px}
+@media(max-width:960px){.show,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.show,.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="work"><div class="wrap">
+  <h2>IT Intern at Real Food Real Good Sdn Bhd</h2>
+  <ul class="meta"><li>The Real Food Co. · fresh dairy, direct to customer</li><li>Until Feb 2027</li><li>WordPress · WooCommerce · PHP · JavaScript</li><li>AI-assisted development</li></ul>
+  <p class="lead">I build and run the tools behind a live e-commerce site with real customers and real payments. I plan each feature with the team, test it on the live site, fix what breaks and train customer service to use it.</p>
+  <div class="show">
+    <article class="sc"><div class="vis"><div class="mini"><h4>Edit paid order</h4><div class="f"><span>Staff ID</span><span>CS-04</span></div><div class="f"><span>PIN</span><span class="dots">••••</span></div><div class="err">Wrong PIN · 4 of 5 tries left</div><div class="go">Unlock for 30 min</div></div></div>
+      <div class="txt"><h3>Staff-only order editing</h3><p>Each staff member unlocks with their own ID and hashed PIN. Five wrong tries locks them out, unlock expires, and every change is logged with a reason.</p></div></article>
+    <article class="sc"><div class="vis"><div class="mini" style="text-align:center"><div class="qr" id="qr"></div><h4>Scan after delivery</h4><div class="f" style="justify-content:center">Live photo only</div><div class="ok">Order completed · customer emailed</div></div></div>
+      <div class="txt"><h3>QR proof of delivery</h3><p>Drivers scan the invoice QR and take a live photo, with no gallery uploads. The order completes itself and supervisors see every proof on a dashboard.</p></div></article>
+    <article class="sc"><div class="vis"><div class="mini"><h4>Your store credit</h4><div class="bal">RM 186.00</div><div class="prog"><i></i></div><div class="f"><span>Applied at checkout</span><span>✓</span></div><div class="ok">Order cancelled · RM 40 returned</div></div></div>
+      <div class="txt"><h3>Store credit system</h3><p>Credit is deducted when an order is paid and restored automatically if it is cancelled, failed or refunded. Repeat sign-up claims are blocked.</p></div></article>
+  </div>
+  <p class="note" style="margin:-8px 0 24px">Illustrations of the features; example values.</p>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<style>
+.skills{background:var(--deep);color:#fff}
+.skills h2{color:#fff}
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sk div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px}
+.sk h3{font-size:17px;margin-bottom:12px;color:#9db3ff}
+.sk ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.sk li{font-size:14px;background:rgba(255,255,255,.1);border-radius:999px;padding:5px 12px}
+@media(max-width:900px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band skills" id="skills"><div class="wrap">
+  <h2>Skills and tools</h2>
+  <div class="sk" id="sk"></div>
+</div></section>
+
+<style>
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.tl div{border-top:3px solid var(--co);padding-top:16px}
+.tl small{color:var(--link);font-weight:600;font-size:14px}
+.tl h3{font-size:17px;margin:6px 0}
+.tl p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Education and other projects</h2>
+  <div class="tl">
+    <div><small>Oct 2023 – Feb 2027</small><h3>Universiti Kuala Lumpur</h3><p>Bachelor of Cybersecurity Technology with Honours. Dean's List, March 2026 semester (GPA 3.58).</p></div>
+    <div><small>Mar 2026</small><h3>Physical security audit, RHB Centre</h3><p>Interviewed two staff, found 4 security gaps and presented fixes.</p></div>
+    <div><small>Mar 2026</small><h3>IoT robot car and fish feeder</h3><p>Arduino Uno and ESP32 builds with water level sensing and real-time alarms.</p></div>
+    <div><small>2024 – 2025</small><h3>Certificates</h3><p>Google IT Project Management. Computer Repairing and Maintenance, Program Latihan MADANI.</p></div>
+  </div>
+</div></section>
+
+<style>
+footer{color:#fff;background:radial-gradient(700px 400px at 90% 0%,#2f5bff 0,transparent 60%),linear-gradient(160deg,#0a1a8f,#071047)}
+footer h2{color:#fff;font-size:clamp(34px,5vw,56px)}
+footer p{opacity:.9;max-width:58ch;margin:0 0 26px;font-size:17px}
+footer small{display:block;margin-top:34px;opacity:.7;font-size:13px}
+</style>
+<footer class="band" id="contact"><div class="wrap">
+  <h2>Let's work together</h2>
+  <p>Open to Junior SOC Analyst, Application Security and IT Executive roles in the Klang Valley from February 2027.</p>
+  <div class="cta"><a class="btn solid" href="mailto:nurulnadiabatrisyia@gmail.com">nurulnadiabatrisyia@gmail.com</a><a class="btn" href="https://github.com/nadiabat25-cell/bankin_legacy">GitHub</a></div>
+  <small>Kuala Lumpur, Malaysia · References available on request</small>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shots=[['login','Secure login','Username and password, with emergency access for beneficiaries'],['ekyc','eKYC selfie check','Three selfies to verify identity at sign-up'],['home','Owner dashboard','Bank assets and beneficiaries in one place'],['admin','Admin dashboard','Pending eKYC approvals and inactive users'],['emergency','Emergency access','Beneficiaries verify identity before any release'],['otp','OTP password reset','Identity check, one-time code, then a strong password']];
+const gal=document.getElementById('gal');
+gal.innerHTML=shots.map(([f,t,d])=>`<figure><div class="ph2"><img src="img/${f}.jpg" alt="${esc(t)} screen" loading="lazy" width="420" height="582"></div><figcaption><b>${esc(t)}</b><span>${esc(d)}</span></figcaption></figure>`).join('');
+const step=d=>gal.scrollBy({left:d*(gal.firstElementChild.offsetWidth+20),behavior:'smooth'});
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+gal.tabIndex=0;gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+const q='1111111100000110111011011101101110110000011111111';
+document.getElementById('qr').innerHTML=[...q].map((c,i)=>`<i class="${(c==='1')!==((i*7)%5===0&&i>14&&i<35)?'':'w'}"></i>`).join('');
+const cards=[
+['Sign-up welcome credit','New customers get RM10 credit on registering, with a check that stops the same person claiming again with a new email.','Abuse prevention'],
+['Referral and gift links','Personal token links and codes for a festive referral campaign and investor rewards, with server-side checks and tracking.','Secure tokens'],
+['Delivery scheduling','Exact delivery date and time window at checkout from production rules, public holidays and CSV postcode coverage.','Business rules'],
+['Trial and subscription plans','RM2 milk trial and Fed Plan subscriptions with automatic billing, weekly delivery orders and invoices.','Subscriptions'],
+['Dashboards','A sales-only dashboard for management and a visitor insights dashboard showing which channels bring orders.','Data'],
+['Live site support','Fixed a checkout phone number error and caching conflicts, traced email failures to hosting mail limits, and tested the site migration.','Troubleshooting']];
+document.getElementById('cards').innerHTML=cards.map(([h,p,t])=>`<article class="card"><h3>${esc(h)}</h3><p>${esc(p)}</p><small>${esc(t)}</small></article>`).join('');
+const sk=[['Security testing',['OWASP ZAP','Burp Suite','Nessus','MobSF','Pentest-Tools.com']],['Security practice',['Vulnerability assessment','App security testing','Secure coding','Access control','AES-256 · SHA-256','OWASP Top 10']],['Programming',['PHP','JavaScript','HTML/CSS','Dart','Java','C++']],['Platforms',['WordPress','WooCommerce','Flutter','Firebase','SQLite','Android','GitHub']],['Ways of working',['AI-assisted development','Agile SDLC','User testing','Documentation for CS']],['Languages',['Bahasa Melayu (native)','English (fluent)']]];
+document.getElementById('sk').innerHTML=sk.map(([h,l])=>`<div><h3>${esc(h)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+}
+</script>
+</body>
+</html>
