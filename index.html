@@ -24,6 +24,9 @@ img{max-width:100%;display:block}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid currentColor;color:inherit}
 .btn.solid{background:#fff;color:var(--co);border-color:#fff}
 a:focus-visible,button:focus-visible{outline:3px solid #8fa8ff;outline-offset:3px}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--dl,0s)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -57,8 +60,15 @@ nav .scroll a:hover{opacity:1}
 .stage{position:relative;height:min(560px,68vw);min-height:420px}
 .ph{position:absolute;width:min(250px,46%);border-radius:34px;padding:9px;background:#0b0f22;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 2px #2a3360}
 .ph img{border-radius:26px}
-.ph.a{left:6%;top:6%;transform:rotate(-6deg)}
-.ph.b{right:4%;top:16%;transform:rotate(5deg)}
+.ph.a{left:6%;top:6%;--r:-6deg;transform:rotate(var(--r));animation:bob 7s ease-in-out infinite}
+.ph.b{right:4%;top:16%;--r:5deg;transform:rotate(var(--r));animation:bob 8s ease-in-out -2s infinite}
+.chip{animation:bob2 6s ease-in-out infinite}.chip.c1{animation-delay:-1s}.chip.c2{animation-delay:-3s}
+@keyframes bob{50%{transform:translateY(-14px) rotate(var(--r))}}
+@keyframes bob2{50%{transform:translateY(-8px)}}
+.hero .wrap>div:first-child>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hero .wrap>div:first-child>*:nth-child(2){animation-delay:.1s}.hero .wrap>div:first-child>*:nth-child(3){animation-delay:.2s}.hero .wrap>div:first-child>*:nth-child(4){animation-delay:.3s}.hero .wrap>div:first-child>*:nth-child(5){animation-delay:.4s}
+.stage{animation:rise 1s .2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
 .chip{position:absolute;display:flex;align-items:center;gap:8px;background:#fff;color:#0b0d14;font-weight:600;font-size:14px;border-radius:14px;padding:10px 14px;box-shadow:0 14px 30px rgba(0,0,0,.3)}
 .chip i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px}
 .chip.c1{left:0;bottom:12%}.chip.c1 i{background:var(--co)}
@@ -92,9 +102,9 @@ nav .scroll a:hover{opacity:1}
 @media(max-width:760px){.figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="figs" aria-label="Key figures"><div class="wrap band" style="padding-block:0">
-  <div><b>15+</b><span>plugins live on a real e-commerce site</span></div>
-  <div><b>53→68</b><span>MobSF score, Grade B to Grade A</span></div>
-  <div><b>3→0</b><span>high-severity findings after my fixes</span></div>
+  <div><b data-n="15" data-s="+">15+</b><span>plugins live on a real e-commerce site</span></div>
+  <div><b data-f="53" data-n="68">53→68</b><span>MobSF score, Grade B to Grade A</span></div>
+  <div><b data-f="3" data-n="0">3→0</b><span>high-severity findings after my fixes</span></div>
   <div><b>IEEE</b><span>paper accepted, IMCOM 2027</span></div>
 </div></section>
 
@@ -207,6 +217,9 @@ nav .scroll a:hover{opacity:1}
 .mini .err{background:#fdecec;color:#b42318;border-radius:8px;padding:7px 10px;margin-bottom:8px;font-weight:500}
 .mini .go{background:#1240e0;color:#fff;border-radius:8px;padding:9px;text-align:center;font-weight:600}
 .mini .ok{background:#e7f7ee;color:#0b6b3a;border-radius:8px;padding:7px 10px;font-weight:500;margin-top:8px}
+.vp{padding:18px 22px 0!important;align-items:end}
+.vphn{width:min(168px,60%);border-radius:26px 26px 0 0;padding:7px 7px 0;background:#0b0f22;box-shadow:0 20px 40px rgba(0,0,0,.4),inset 0 0 0 2px #2a3360}
+.vphn video{display:block;width:100%;height:300px;object-fit:cover;object-position:top;border-radius:20px 20px 0 0;background:#fff}
 .qr{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;width:84px;margin:0 auto 10px}
 .qr i{aspect-ratio:1;background:#0b0d14;border-radius:1px}.qr i.w{background:#fff}
 .bal{font:700 30px/1 "Space Grotesk",Inter,sans-serif;color:#1240e0;margin:4px 0 8px}
@@ -226,12 +239,12 @@ nav .scroll a:hover{opacity:1}
   <div class="show">
     <article class="sc"><div class="vis"><div class="mini"><h4>Edit paid order</h4><div class="f"><span>Staff ID</span><span>CS-04</span></div><div class="f"><span>PIN</span><span class="dots">••••</span></div><div class="err">Wrong PIN · 4 of 5 tries left</div><div class="go">Unlock for 30 min</div></div></div>
       <div class="txt"><h3>Staff-only order editing</h3><p>Each staff member unlocks with their own ID and hashed PIN. Five wrong tries locks them out, unlock expires, and every change is logged with a reason.</p></div></article>
-    <article class="sc"><div class="vis"><div class="mini" style="text-align:center"><div class="qr" id="qr"></div><h4>Scan after delivery</h4><div class="f" style="justify-content:center">Live photo only</div><div class="ok">Order completed · customer emailed</div></div></div>
+    <article class="sc"><div class="vis vp"><div class="vphn"><video src="vid/delivery-qr.mp4" poster="vid/delivery-qr.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Screen recording: a driver scans the invoice QR, picks the delivery week, takes a door photo and marks the order delivered"></video></div></div>
       <div class="txt"><h3>QR proof of delivery</h3><p>Drivers scan the invoice QR and take a live photo, with no gallery uploads. The order completes itself and supervisors see every proof on a dashboard.</p></div></article>
     <article class="sc"><div class="vis"><div class="mini"><h4>Your store credit</h4><div class="bal">RM 186.00</div><div class="prog"><i></i></div><div class="f"><span>Applied at checkout</span><span>✓</span></div><div class="ok">Order cancelled · RM 40 returned</div></div></div>
       <div class="txt"><h3>Store credit system</h3><p>Credit is deducted when an order is paid and restored automatically if it is cancelled, failed or refunded. Repeat sign-up claims are blocked.</p></div></article>
   </div>
-  <p class="note" style="margin:-8px 0 24px">Illustrations of the features; example values.</p>
+  <p class="note" style="margin:-8px 0 24px">QR proof of delivery is a real recording from my phone. The other two are illustrations with example values.</p>
   <div class="cards" id="cards"></div>
 </div></section>
 
@@ -253,6 +266,14 @@ nav .scroll a:hover{opacity:1}
 .lap .url span{margin-left:8px;font-size:12px;color:#4a5068;background:#fff;border-radius:5px;padding:2px 10px}
 .roll{position:absolute;left:0;top:26px;width:100%;max-width:none;animation:roll var(--t,20s) ease-in-out infinite alternate;will-change:transform}
 .phn .roll{top:0}
+.win .fade{transition:opacity .45s ease}.win.sw .fade{opacity:0}
+.lap .show3{position:absolute;left:0;top:26px;width:100%;height:calc(100% - 26px)}
+.lap .show3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.04);transition:opacity .9s ease,transform 3.6s ease}
+.lap .show3 img.on{opacity:1;transform:none}
+.lap .dots3{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:3;background:rgba(7,16,71,.55);padding:6px 10px;border-radius:999px}
+.lap .dots3 i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);transition:all .3s}.lap .dots3 i.on{background:#fff;width:20px;border-radius:4px}
+.pbar{height:3px;background:rgba(255,255,255,.15);border-radius:2px;margin:-10px 0 22px;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:#9db3ff}
+.lap{transition:transform .2s ease-out;transform-style:preserve-3d}
 .win:hover .roll,.mwin:hover .roll{animation-play-state:paused}
 @keyframes roll{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-1 * var(--d,0px)))}}
 .phn{border-radius:34px;padding:9px;background:#0b0f22;box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 0 0 2px #2a3360;transform:translateY(24px)}
@@ -272,6 +293,9 @@ nav .scroll a:hover{opacity:1}
 .uxg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
 .uxc{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .uxc.big{grid-column:1/-1}
+.uxc{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}.uxc:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(7,16,71,.18)}
+.uxc .im{overflow:hidden}.uxc .im img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.uxc:hover .im img{transform:scale(1.05)}
+.card,.sc{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}.card:hover,.sc:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(7,16,71,.14)}
 .uxc .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:light-dark(#eef1fb,#161e40);border-bottom:1px solid var(--line)}
 .uxc .bar i{display:block;flex:none;width:10px;height:10px;border-radius:50%;background:#d7ddf3}
 .uxc .bar i:nth-child(1){background:#ff6058}.uxc .bar i:nth-child(2){background:#ffbd2e}.uxc .bar i:nth-child(3){background:#28c940}
@@ -291,11 +315,12 @@ nav .scroll a:hover{opacity:1}
   <p class="lead">Pages I designed and built for therealfood.co in the brand's cream, red and bold type: a new homepage, the shop, campaign pages, a recipe hub and RM1 trial landing pages for ads. Every screen here is from the live site.</p>
   <div class="show2" id="show2">
     <div class="tabs" role="tablist" id="tabs2"></div>
+    <div class="pbar" aria-hidden="true"><i id="pbar"></i></div>
     <div class="stage2">
-      <div class="lap"><div class="scr"><div class="win"><div class="url"><i></i><i></i><i></i><span id="url2">therealfood.co</span></div><video class="lv" id="lapvid" muted loop playsinline preload="metadata" aria-label=""></video><img class="roll" id="lapimg" alt=""></div></div><div class="base"></div></div>
+      <div class="lap"><div class="scr"><div class="win"><div class="url"><i></i><i></i><i></i><span id="url2">therealfood.co</span></div><img class="roll fade" id="lapimg" alt=""><div class="show3 fade" id="lapshow" hidden></div></div></div><div class="base"></div></div>
     </div>
     <div class="cap2"><h3 id="cap2h"></h3><p id="cap2p"></p></div>
-    <p class="hint">Taken from the live site. Hover to pause.</p>
+    <p class="hint">Full pages from the live site. Each page scrolls by itself and moves to the next. Hover to pause.</p>
   </div>
   <div class="marq" aria-hidden="true"><div class="track" id="marq"></div></div>
   <div class="uxg" id="uxg"></div>
@@ -360,8 +385,6 @@ const step=d=>gal.scrollBy({left:d*(gal.firstElementChild.offsetWidth+20),behavi
 document.getElementById('prev').addEventListener('click',()=>step(-1));
 document.getElementById('next').addEventListener('click',()=>step(1));
 gal.tabIndex=0;gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
-const q='1111111100000110111011011101101110110000011111111';
-document.getElementById('qr').innerHTML=[...q].map((c,i)=>`<i class="${(c==='1')!==((i*7)%5===0&&i>14&&i<35)?'':'w'}"></i>`).join('');
 const cards=[
 ['Sign-up welcome credit','New customers get RM10 credit on registering, with a check that stops the same person claiming again with a new email.','Abuse prevention'],
 ['Referral and gift links','Personal token links and codes for a festive referral campaign and investor rewards, with server-side checks and tracking.','Secure tokens'],
@@ -371,22 +394,34 @@ const cards=[
 ['Live site support','Fixed a checkout phone number error and caching conflicts, traced email failures to hosting mail limits, and tested the site migration.','Troubleshooting']];
 document.getElementById('cards').innerHTML=cards.map(([h,p,t])=>`<article class="card"><h3>${esc(h)}</h3><p>${esc(p)}</p><small>${esc(t)}</small></article>`).join('');
 const pages=[
-['Homepage hero','therealfood.co','vid','home-hero','A full-width slider with one slide per range: fresh milk, Greek yogurt, mini yogurt cups, cottage cheese, Tualang honey and lactose-free milk, with a moving brand strip underneath.'],
-['Homepage sections','therealfood.co','vid','home-scroll','Top picks, subscribe-and-save, customer reviews and the stores that stock Real, laid out so a new visitor understands the brand in one scroll.'],
-['Shop and campaigns','therealfood.co/shop','vid','shop','A seasonal Deepavali ghee page and the shop with category filters for milk, yogurt, cheese, ghee and honey.'],
-['Recipe collection','therealfood.co/recipes','vid','recipes','A playful recipe hub: hero product carousel, step-by-step recipe cards you can tick off, and mood filters for breakfast, savoury and dessert.'],
-['RM1 trial landing page','therealfood.co/rm1-milk-plan','img','full-rm1.jpg','An offer-first page for ad traffic: the RM1 offer, a clear "how you pay" breakdown, how the plan works, and FAQs. Made in six versions, one per milk.']];
-const tabs=document.getElementById('tabs2'),lap=document.getElementById('lapimg'),vid=document.getElementById('lapvid');
-const fit=im=>{const go=()=>{const box=im.parentElement,d=Math.max(0,im.offsetHeight-box.clientHeight+26);im.style.setProperty('--d',d+'px');im.style.setProperty('--t',Math.max(8,d/90)+'s');im.style.animation='none';void im.offsetWidth;im.style.animation='';};im.complete&&im.naturalHeight?go():im.addEventListener('load',go,{once:true});};
-const pick=k=>{const [t,u,kind,src,p]=pages[k];[...tabs.children].forEach((b,i)=>{b.classList.toggle('on',i===k);b.setAttribute('aria-selected',i===k)});
-  if(kind==='vid'){lap.hidden=true;vid.hidden=false;vid.poster='vid/'+src+'.jpg';vid.src='vid/'+src+'.mp4';vid.setAttribute('aria-label',t+' screen recording');const pr=vid.play();if(pr)pr.catch(()=>{});}
-  else{vid.pause();vid.removeAttribute('src');vid.load();vid.hidden=true;lap.hidden=false;lap.src='img/'+src;lap.alt=t+' page, full length';fit(lap);}
+['Homepage','therealfood.co','img','full-home.jpg','A new homepage built around the products: a slide for every range, top picks, subscribe-and-save, customer reviews and the stores that stock Real.'],
+['About us','therealfood.co/about-us','img','full-about.jpg','The brand story page: who Real is, what "0% Nonsense" means and how the milk gets from the dairy to the door.'],
+['Shop','therealfood.co/shop','img','full-shop.jpg','The shop with search and one-tap category filters for milk, yogurt, cheese, ghee and honey.'],
+['Recipe collection','therealfood.co/recipes','img','full-recipes.jpg','A playful recipe hub: hero product carousel, recipe cards filtered by mood and a call to shop the products used.'],
+['RM1 trial landing page','therealfood.co/rm1-milk-plan','img','full-rm1.jpg','An offer-first page for ad traffic: the RM1 offer, a clear "how you pay" breakdown, how the plan works, and FAQs. Made in six versions, one per milk.'],
+['My Account','therealfood.co/my-account','show',['acc-1.jpg','acc-2.jpg','acc-3.jpg','acc-4.jpg','acc-5.jpg','acc-6.jpg'],'A cleaned-up customer area: overview, Refer a Friend with a festive RM25 gift, plans, orders, store credit and investor rewards, all in one side menu.']];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tabs=document.getElementById('tabs2'),lap=document.getElementById('lapimg'),shw=document.getElementById('lapshow'),win=lap.parentElement,pb=document.getElementById('pbar');
+let cur=0,dur=20000,t0=0,paused=false,user=false,ss=null,el=0;
+const fit=im=>{const go=()=>{const d=Math.max(0,im.offsetHeight-win.clientHeight+26),t=Math.max(8,d/90);im.style.setProperty('--d',d+'px');im.style.setProperty('--t',t+'s');im.style.animation='none';void im.offsetWidth;im.style.animation='';dur=t*2000;el=0;};im.complete&&im.naturalHeight?go():im.addEventListener('load',go,{once:true});};
+const pick=k=>{cur=k;const [t,u,kind,src,p]=pages[k];[...tabs.children].forEach((b,i)=>{b.classList.toggle('on',i===k);b.setAttribute('aria-selected',i===k)});
+  win.classList.add('sw');clearInterval(ss);el=0;
+  setTimeout(()=>{
+  if(kind==='show'){lap.hidden=true;shw.hidden=false;shw.innerHTML=src.map((f,i)=>`<img src="img/${f}" alt="${esc(t)} screen ${i+1}" class="${i?'':'on'}">`).join('')+`<div class="dots3">${src.map((f,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`;let n=0;dur=src.length*3200;
+    ss=setInterval(()=>{if(paused)return;const im=shw.querySelectorAll('img'),dt=shw.querySelectorAll('.dots3 i');im[n].classList.remove('on');dt[n].classList.remove('on');n=(n+1)%im.length;im[n].classList.add('on');dt[n].classList.add('on')},3200);}
+  else{shw.hidden=true;shw.innerHTML='';lap.hidden=false;lap.src='img/'+src;lap.alt=t+' page, full length';fit(lap);}
+  win.classList.remove('sw');},k===cur&&!lap.src?0:250);
   document.getElementById('url2').textContent=u;document.getElementById('cap2h').textContent=t;document.getElementById('cap2p').textContent=p;};
-vid.parentElement.addEventListener('mouseenter',()=>vid.pause());vid.parentElement.addEventListener('mouseleave',()=>{if(!vid.hidden){const pr=vid.play();if(pr)pr.catch(()=>{});}});
+win.addEventListener('mouseenter',()=>paused=true);win.addEventListener('mouseleave',()=>paused=false);
 tabs.innerHTML=pages.map(([t],i)=>`<button type="button" role="tab" data-i="${i}">${esc(t)}</button>`).join('');
-tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){user=true;pick(+b.dataset.i)}});
 pick(0);
+let last=performance.now();
+const tick=now=>{const dt=now-last;last=now;if(!paused&&!document.hidden)el+=dt;pb.style.width=Math.min(100,el/dur*100)+'%';if(!RM&&el>=dur&&!user)pick((cur+1)%pages.length);if(user&&el>=dur)el=dur;requestAnimationFrame(tick)};
+requestAnimationFrame(tick);
 addEventListener('resize',()=>{if(!lap.hidden)fit(lap)});
+const lp=document.querySelector('.lap');
+if(!RM&&matchMedia('(hover:hover)').matches){document.getElementById('show2').addEventListener('mousemove',e=>{const r=lp.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;lp.style.transform=`perspective(1400px) rotateY(${x*4}deg) rotateX(${-y*3}deg)`});document.getElementById('show2').addEventListener('mouseleave',()=>lp.style.transform='')}
 const mq=['ux-home.jpg','ux-shop.jpg','ux-reviews.jpg','ux-recipe-card.jpg','ux-trials.jpg','ux-ghee.jpg','ux-stockists.jpg','ux-recipe-grid.jpg','ux-product.jpg'];
 document.getElementById('marq').innerHTML=[...mq,...mq].map(x=>`<img src="img/${x}" alt="" loading="lazy">`).join('');
 const ux=[
@@ -402,9 +437,14 @@ const ux=[
 ['','ux-recipe-card.jpg','therealfood.co/recipes','Step-by-step recipe card','Ingredients on the left, steps you tick off on the right, and the Real product used in the recipe.',['Interaction']],
 ['','ux-recipe-grid.jpg','therealfood.co/recipes','Recipe collection','Recipes filtered by mood (breakfast, savoury, dessert) with search.',['Filtering','Cards']],
 ['','ux-contact.jpg','therealfood.co','Contact page','Address with map, phone and email in three simple cards.',['Information design']]];
-document.getElementById('uxg').innerHTML=ux.map(([c,img,url,h,p,t])=>`<figure class="uxc ${c}"><div class="bar"><i></i><i></i><i></i><span>${esc(url)}</span></div><img class="${['ux-trials.jpg','ux-slides.jpg'].includes(img)?'fit':''}" src="img/${img}" alt="${esc(h)} design" loading="lazy"><figcaption><h3>${esc(h)}</h3><p>${esc(p)}</p>${t.map(x=>`<small>${esc(x)}</small>`).join('')}</figcaption></figure>`).join('');
+document.getElementById('uxg').innerHTML=ux.map(([c,img,url,h,p,t])=>`<figure class="uxc ${c}"><div class="bar"><i></i><i></i><i></i><span>${esc(url)}</span></div><div class="im"><img class="${['ux-trials.jpg','ux-slides.jpg'].includes(img)?'fit':''}" src="img/${img}" alt="${esc(h)} design" loading="lazy"></div><figcaption><h3>${esc(h)}</h3><p>${esc(p)}</p>${t.map(x=>`<small>${esc(x)}</small>`).join('')}</figcaption></figure>`).join('');
 const sk=[['Security testing',['OWASP ZAP','Burp Suite','Nessus','MobSF','Pentest-Tools.com']],['Security practice',['Vulnerability assessment','App security testing','Secure coding','Access control','AES-256 · SHA-256','OWASP Top 10']],['Programming',['PHP','JavaScript','HTML/CSS','Dart','Java','C++']],['Platforms',['WordPress','WooCommerce','Flutter','Firebase','SQLite','Android','GitHub']],['Ways of working',['AI-assisted development','Agile SDLC','User testing','Documentation for CS']],['Languages',['Bahasa Melayu (native)','English (fluent)']]];
 document.getElementById('sk').innerHTML=sk.map(([h,l])=>`<div><h3>${esc(h)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.band:not(.hero) h2,.band:not(.hero) .lead,.sc,.card,.uxc,.tl>div,.sk>div,.pcard,.show2,.meta').forEach(el=>{const sib=[...el.parentElement.children].indexOf(el);el.style.setProperty('--dl',Math.min(sib%3,2)*0.1+'s');el.classList.add('rv');io.observe(el)});
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);if(RM)return;const b=e.target,n=+b.dataset.n,f=b.dataset.f,sfx=b.dataset.s||'',t0=performance.now();
+  const run=now=>{const k=Math.min(1,(now-t0)/1400),v=1-Math.pow(1-k,3);if(f!==undefined){const a=+f;b.textContent=a+'→'+Math.round(a+(n-a)*v)}else b.textContent=Math.round(n*v)+sfx;if(k<1)requestAnimationFrame(run)};requestAnimationFrame(run)}),{threshold:.6});
+document.querySelectorAll('.figs b[data-n]').forEach(b=>cio.observe(b));
 }
 </script>
 </body>
