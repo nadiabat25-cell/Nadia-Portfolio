@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nadia Batrisyia portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of a cybersecurity graduate, showing a secure mobile banking legacy app with real app screenshots, MobSF security results, an IEEE conference paper, WordPress plugins and UI/UX page designs from an IT internship. Deep cobalt design with phone mock-ups, a screen gallery and project cards. Also known as a CV website or personal site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#090c1a);--ink:light-dark(#0b0d14,#eef1fb);--mute:light-dark(#4a5068,#a6adc6);--co:#1240e0;--deep:#071047;--pale:light-dark(#eef2ff,#10173a);--line:light-dark(#d7ddf3,#252f5c);--card:light-dark(#fff,#0f1530);--link:light-dark(#1240e0,#8fa8ff);--ok:light-dark(#0b8a4a,#3fd68a);--warn:#e0a21a;--bad:#e5484d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4.2vw,46px);margin-bottom:14px;letter-spacing:-.01em}
+h3{font-size:19px}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:66ch;margin:0 0 32px;font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid currentColor;color:inherit}
+.btn.solid{background:#fff;color:var(--co);border-color:#fff}
+a:focus-visible,button:focus-visible{outline:3px solid #8fa8ff;outline-offset:3px}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--dl,0s)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:9;background:rgba(7,16,71,.92);backdrop-filter:blur(10px);color:#fff;padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
+nav b{font-family:"Space Grotesk",Inter,sans-serif;font-size:18px;flex:none}
+nav b i{font-style:normal;color:#8fa8ff}
+nav .scroll{display:flex;gap:22px;margin-left:auto;white-space:nowrap}
+nav .scroll a{color:#fff;text-decoration:none;opacity:.85;padding:14px 0}
+nav .scroll a:hover{opacity:1}
+@media(max-width:640px){nav b{display:none}nav .scroll{margin-left:0;gap:18px}}
+</style>
+<nav><div class="wrap"><b>Nadia<i>.</i></b><div class="scroll"><a href="#fyp">FYP</a><a href="#research">Research</a><a href="#work">Internship</a><a href="#design">UI/UX</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+
+<style>
+.hero{position:relative;color:#fff;background:radial-gradient(900px 500px at 85% 20%,#2f5bff 0,transparent 60%),radial-gradient(700px 500px at 0% 100%,#0c2bb0 0,transparent 60%),linear-gradient(160deg,#0a1a8f,#071047);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
+.who{display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 16px 6px 6px}
+.who img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:top}
+.who span{font-size:14px;line-height:1.3}
+.who small{display:block;opacity:.75;font-size:13px}
+.hero h1{font-size:clamp(38px,5.6vw,62px);margin:22px 0 18px;letter-spacing:-.02em}
+.hero p{font-size:17px;max-width:54ch;opacity:.9;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
+.roles li{font-size:14px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.12)}
+.stage{position:relative;height:min(560px,68vw);min-height:420px}
+.ph{position:absolute;width:min(250px,46%);border-radius:34px;padding:9px;background:#0b0f22;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 2px #2a3360}
+.ph img{border-radius:26px}
+.ph.a{left:6%;top:6%;--r:-6deg;transform:rotate(var(--r));animation:bob 7s ease-in-out infinite}
+.ph.b{right:4%;top:16%;--r:5deg;transform:rotate(var(--r));animation:bob 8s ease-in-out -2s infinite}
+.chip{animation:bob2 6s ease-in-out infinite}.chip.c1{animation-delay:-1s}.chip.c2{animation-delay:-3s}
+@keyframes bob{50%{transform:translateY(-14px) rotate(var(--r))}}
+@keyframes bob2{50%{transform:translateY(-8px)}}
+.hero .wrap>div:first-child>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hero .wrap>div:first-child>*:nth-child(2){animation-delay:.1s}.hero .wrap>div:first-child>*:nth-child(3){animation-delay:.2s}.hero .wrap>div:first-child>*:nth-child(4){animation-delay:.3s}.hero .wrap>div:first-child>*:nth-child(5){animation-delay:.4s}
+.stage{animation:rise 1s .2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;background:#fff;color:#0b0d14;font-weight:600;font-size:14px;border-radius:14px;padding:10px 14px;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.chip i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px}
+.chip.c1{left:0;bottom:12%}.chip.c1 i{background:var(--co)}
+.chip.c2{right:0;bottom:4%}.chip.c2 i{background:#1f9d55}
+.chip.c3{right:10%;top:0}.chip.c3 i{background:#7a5cff}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{height:460px}}
+@media(max-width:480px){.stage{height:380px;min-height:0}.chip{font-size:12px;padding:8px 10px}}
+</style>
+<header class="band hero"><div class="wrap">
+  <div>
+    <div class="who"><img src="img/me.jpg" alt="Portrait of Nurul Nadia Batrisyia"><span>Nurul Nadia Batrisyia Abdul Zaki<small>Cybersecurity Technology (Hons), UniKL</small></span></div>
+    <h1>I build secure apps and test them before attackers do.</h1>
+    <p>Cybersecurity graduate (Feb 2027) who has built and secured real systems: a banking legacy app hardened against the OWASP Mobile Top 10, an IEEE research paper, and the plugins behind a live e-commerce store.</p>
+    <div class="cta"><a class="btn solid" href="#fyp">See my work</a><a class="btn" href="#contact">Contact me</a></div>
+    <ul class="roles"><li>Junior SOC Analyst</li><li>Application Security</li><li>IT Executive</li></ul>
+  </div>
+  <div class="stage" aria-label="Screens from my Banking Legacy app">
+    <div class="ph a"><img src="img/login.jpg" alt="Banking Legacy app login screen"></div>
+    <div class="ph b"><img src="img/home.jpg" alt="Banking Legacy app home dashboard with bank assets and beneficiaries"></div>
+    <div class="chip c3"><i>256</i>AES-256 vault</div>
+    <div class="chip c1"><i>ID</i>eKYC verified</div>
+    <div class="chip c2"><i>A</i>MobSF 68 / 100</div>
+  </div>
+</div></header>
+
+<style>
+.figs{background:var(--deep);color:#fff;padding-block:clamp(28px,4vw,48px)}
+.figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.figs b{display:block;font:700 clamp(32px,4.4vw,50px)/1 "Space Grotesk",Inter,sans-serif;color:#9db3ff}
+.figs span{display:block;opacity:.8;margin-top:10px;font-size:15px}
+@media(max-width:760px){.figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="figs" aria-label="Key figures"><div class="wrap band" style="padding-block:0">
+  <div><b data-n="15" data-s="+">15+</b><span>plugins live on a real e-commerce site</span></div>
+  <div><b data-f="53" data-n="68">53→68</b><span>MobSF score, Grade B to Grade A</span></div>
+  <div><b data-f="3" data-n="0">3→0</b><span>high-severity findings after my fixes</span></div>
+  <div><b>IEEE</b><span>paper accepted, IMCOM 2027</span></div>
+</div></section>
+
+<style>
+.gal{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;margin:0 0 12px}
+.gal figure{flex:0 0 min(230px,62vw);scroll-snap-align:start;margin:0}
+.gal .ph2{border-radius:28px;padding:8px;background:#0b0f22;box-shadow:0 16px 34px rgba(7,16,71,.25)}
+.gal img{border-radius:21px}
+.gal figcaption{margin-top:12px;font-size:15px}
+.gal figcaption b{display:block;font-family:"Space Grotesk",Inter,sans-serif}
+.gal figcaption span{color:var(--mute);font-size:14px}
+.galnav{display:flex;gap:10px;margin-bottom:40px}
+.galnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;padding:0;list-style:none}
+.tags li{background:var(--pale);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px)}
+.panel h3{margin-bottom:16px}
+.mob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:18px}
+.score{border-radius:16px;padding:18px;color:#fff}
+.score.b{background:linear-gradient(150deg,#c98a00,#e0a21a)}
+.score.a{background:linear-gradient(150deg,#0f7a40,#1f9d55)}
+.score small{display:block;opacity:.85;font-size:13px}
+.score b{display:block;font:700 44px/1 "Space Grotesk",Inter,sans-serif;margin:8px 0 4px}
+.score span{font-size:14px;font-weight:600}
+.sev{display:grid;grid-template-columns:90px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:14px;margin-bottom:10px}
+.bar{height:12px;background:var(--pale);border-radius:6px;position:relative;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.note{color:var(--mute);font-size:14px;margin:12px 0 0}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.steps li:last-child{border-bottom:0}
+.steps b{font:700 26px/1 "Space Grotesk",Inter,sans-serif;color:var(--link);text-align:center}
+.steps strong{display:block;font-weight:600}
+.steps span{color:var(--mute);font-size:14px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.links a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--co);color:#fff;font-weight:600;text-decoration:none}
+.links a.o{background:transparent;color:var(--link);border:2px solid var(--line)}
+</style>
+<section class="band" id="fyp"><div class="wrap">
+  <h2>Banking Legacy: a secure vault for credentials after death</h2>
+  <p class="lead">When an account holder passes away, families often can't reach their digital bank accounts, and assets stay frozen for months. My Final Year Project is an Android app that stores banking credentials securely and releases them only to a verified beneficiary.</p>
+  <div class="gal" id="gal"></div>
+  <div class="galnav"><button type="button" id="prev" aria-label="Previous screen">‹</button><button type="button" id="next" aria-label="Next screen">›</button></div>
+  <ul class="tags" style="margin-bottom:28px"><li>AES-256 encryption</li><li>SHA-256 hashing</li><li>Role-based access control</li><li>eKYC identity verification</li><li>Dead Man's Switch</li><li>OTP password reset</li><li>Flutter · Firebase · SQLite</li></ul>
+  <div class="grid2">
+    <div class="panel">
+      <h3>MobSF security scan, before and after my fixes</h3>
+      <div class="mob">
+        <div class="score b"><small>Before</small><b>53</b><span>Grade B · Medium risk</span></div>
+        <div class="score a"><small>After</small><b>68</b><span>Grade A · Low risk</span></div>
+      </div>
+      <div class="sev"><span>High</span><div class="bar"><i style="width:100%;background:var(--bad);opacity:.35"></i></div><span>3 → <b style="color:var(--ok)">0</b></span></div>
+      <div class="sev"><span>Medium</span><div class="bar"><i style="width:100%;background:var(--warn);opacity:.35"></i><i style="width:85%;background:var(--warn)"></i></div><span>13 → 11</span></div>
+      <div class="sev"><span>Secure</span><div class="bar"><i style="width:75%;background:var(--ok);opacity:.35"></i><i style="width:100%;background:var(--ok)"></i></div><span>3 → 4</span></div>
+      <p class="note">Static analysis of the Android build, scanned on 11 May 2026 before and after hardening.</p>
+    </div>
+    <div class="panel">
+      <h3>How I tested it</h3>
+      <ol class="steps">
+        <li><b>101</b><div><strong>Awareness survey</strong><span>Confirmed the problem statement</span></div></li>
+        <li><b>24</b><div><strong>OWASP Mobile Top 10 test cases</strong><span>Security tests on every core feature</span></div></li>
+        <li><b>2</b><div><strong>IT students, face to face</strong><span>Hands-on testing with technical feedback</span></div></li>
+        <li><b>1</b><div><strong>RHB banker as admin</strong><span>Expert review of the admin and verification flow</span></div></li>
+        <li><b>10</b><div><strong>Online UAT users</strong><span>Mean satisfaction 3.8 out of 5</span></div></li>
+      </ol>
+    </div>
+  </div>
+  <div class="links"><a href="https://drive.google.com/file/d/16vSn9YxJSD-wl3T87U3oRVuv8jxb6-so/view?usp=sharing">Watch the demo</a><a class="o" href="https://drive.google.com/file/d/1ztEiwPtYFvpbgX_Muytk2KCnysccaG46/view?usp=sharing">Read the report</a><a class="o" href="https://github.com/nadiabat25-cell/bankin_legacy">Code on GitHub</a></div>
+</div></section>
+
+<style>
+.paper{background:var(--pale)}
+.pcard{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.doc{background:var(--card);border-radius:18px;padding:clamp(24px,3vw,36px);box-shadow:0 20px 50px rgba(7,16,71,.12);border:1px solid var(--line)}
+.doc .badge{display:inline-block;background:var(--co);color:#fff;font-size:13px;font-weight:600;border-radius:999px;padding:5px 12px;margin-bottom:16px}
+.doc q{display:block;font:600 clamp(21px,2.6vw,28px)/1.28 "Space Grotesk",Inter,sans-serif;quotes:none}
+.doc p{color:var(--mute);margin:16px 0 0;font-size:15px}
+.paper ul{margin:0;padding:0;list-style:none}
+.paper li{padding:14px 0 14px 34px;border-bottom:1px solid var(--line);position:relative}
+.paper li::before{content:"✓";position:absolute;left:0;top:13px;width:22px;height:22px;border-radius:50%;background:var(--co);color:#fff;font-size:12px;display:grid;place-items:center}
+@media(max-width:860px){.pcard{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band paper" id="research"><div class="wrap">
+  <h2>Research accepted for IEEE IMCOM 2027</h2>
+  <div class="pcard">
+    <div class="doc"><span class="badge">Accepted · IEEE Proceedings</span><q>A Comparative Framework for Secure Digital Legacy Management: Case Studies of Banking and Social Media Systems</q><p>Second author of 6 · Universiti Kuala Lumpur · supervised by Assoc. Prof. Ts. Dr. Amna Saad</p><div class="links" style="margin-top:20px"><a href="https://drive.google.com/file/d/1qRlQiWtws7cR0cK1X7zJzI3GGmbd8_K6/view?usp=sharing">Read the paper</a></div></div>
+    <ul>
+      <li>Proposes the Secure Digital Legacy Comparative Framework (SDLCF), comparing systems on technical, security, operational, legal and user-centred dimensions.</li>
+      <li>I led the mobile banking case study, built on my FYP prototype; a fellow student led the social media case.</li>
+      <li>Finds the controls both need: MFA, encryption, RBAC, beneficiary verification and audit logging.</li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.meta li{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--mute)}
+.show{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:22px}
+.sc{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column}
+.sc .vis{background:linear-gradient(150deg,#0a1a8f,#1240e0);padding:22px;height:300px;display:grid;place-items:center;overflow:hidden}
+.sc .vs{padding:22px 22px 0;place-items:end center}
+.sc .vs>img,.sc .xf{width:100%;height:100%;border-radius:12px 12px 0 0;box-shadow:0 18px 36px rgba(0,0,0,.35);background:#fff}
+.sc .vs>img{object-fit:cover;object-position:left top}
+.sc .xf{position:relative;overflow:hidden}.sc .xf img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;opacity:0;transition:opacity 1s ease}.sc .xf img.on{opacity:1}
+.sc .txt{padding:20px 22px 24px}
+.sc h3{margin-bottom:8px}
+.sc p{margin:0;color:var(--mute);font-size:15px}
+.mini{background:#fff;color:#0b0d14;border-radius:14px;padding:16px;width:100%;max-width:260px;box-shadow:0 16px 30px rgba(0,0,0,.3);font-size:13px}
+.mini h4{margin:0 0 10px;font:600 14px/1.2 Inter,sans-serif}
+.mini .f{border:1px solid #d7ddf3;border-radius:8px;padding:8px 10px;margin-bottom:8px;color:#4a5068;display:flex;justify-content:space-between}
+.mini .dots{letter-spacing:3px;color:#0b0d14}
+.mini .err{background:#fdecec;color:#b42318;border-radius:8px;padding:7px 10px;margin-bottom:8px;font-weight:500}
+.mini .go{background:#1240e0;color:#fff;border-radius:8px;padding:9px;text-align:center;font-weight:600}
+.mini .ok{background:#e7f7ee;color:#0b6b3a;border-radius:8px;padding:7px 10px;font-weight:500;margin-top:8px}
+.vp{padding:22px 22px 0!important;align-items:end}
+.vphn{width:min(168px,60%);border-radius:26px 26px 0 0;padding:7px 7px 0;background:#0b0f22;box-shadow:0 20px 40px rgba(0,0,0,.4),inset 0 0 0 2px #2a3360}
+.vphn video{display:block;width:100%;height:271px;object-fit:cover;object-position:top;border-radius:20px 20px 0 0;background:#fff}
+.qr{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;width:84px;margin:0 auto 10px}
+.qr i{aspect-ratio:1;background:#0b0d14;border-radius:1px}.qr i.w{background:#fff}
+.bal{font:700 30px/1 "Space Grotesk",Inter,sans-serif;color:#1240e0;margin:4px 0 8px}
+.prog{height:8px;background:#eef2ff;border-radius:4px;overflow:hidden;margin-bottom:8px}.prog i{display:block;height:100%;width:62%;background:#1240e0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card)}
+.card h3{font-size:17px;margin-bottom:6px}
+.card p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.card small{display:inline-block;font-size:13px;font-weight:600;color:var(--link);background:var(--pale);border-radius:6px;padding:4px 9px}
+@media(max-width:960px){.show,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.show,.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="work"><div class="wrap">
+  <h2>IT Intern at Real Food Real Good Sdn Bhd</h2>
+  <ul class="meta"><li>The Real Food Co. · fresh dairy, direct to customer</li><li>Until Feb 2027</li><li>WordPress · WooCommerce · PHP · JavaScript</li><li>AI-assisted development</li></ul>
+  <p class="lead">I build and run the tools behind a live e-commerce site with real customers and real payments. I plan each feature with the team, test it on the live site, fix what breaks and train customer service to use it.</p>
+  <div class="show">
+    <article class="sc"><div class="vis vs"><div class="xf"><img src="img/insights.jpg" alt="Visitor Insights: the visit-to-order funnel and the best time to post heatmap" class="on"></div></div>
+      <div class="txt"><h3>Visitor insights dashboard</h3><p>Shows where visitors come from, how far they get from visit to order, and the best day and time to post, filtered by state and source. Marketing uses it to see which channels actually bring orders.</p></div></article>
+    <article class="sc"><div class="vis vp"><div class="vphn"><video src="vid/delivery-qr.mp4" poster="vid/delivery-qr.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Screen recording: a driver scans the invoice QR, picks the delivery week, takes a door photo and marks the order delivered"></video></div></div>
+      <div class="txt"><h3>QR proof of delivery</h3><p>Drivers scan the invoice QR and take a live photo, with no gallery uploads. The order completes itself and supervisors see every proof on a dashboard.</p></div></article>
+    <article class="sc"><div class="vis vp"><div class="vphn"><video src="vid/store-credit.mp4" poster="vid/store-credit.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Screen recording: a customer enters a promo code on the Store Credit page and the balance goes from RM10 to RM15"></video></div></div>
+      <div class="txt"><h3>Store credit and promo codes</h3><p>Customers redeem a promo code on their Store Credit page and the balance updates straight away. Credit is taken when an order is paid and returned automatically if the order is cancelled, failed or refunded.</p></div></article>
+  </div>
+  <p class="note" style="margin:-8px 0 24px">Real screens from the live admin, and recordings from my phone on the live site. Sales figures and credit codes are hidden.</p>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<style>
+.ux{background:var(--pale)}
+.show2{position:relative;background:radial-gradient(800px 400px at 80% 10%,#2f5bff55,transparent 60%),linear-gradient(160deg,#0a1a8f,#071047);border-radius:26px;padding:clamp(20px,4vw,44px);color:#fff;margin-bottom:28px;overflow:hidden}
+.show2 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.show2 .tabs button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.show2 .tabs button:hover{background:rgba(255,255,255,.12)}
+.show2 .tabs button.on{background:#fff;color:#1240e0;border-color:#fff}
+.stage2{position:relative;display:grid;grid-template-columns:minmax(0,1fr);max-width:980px;margin:0 auto}
+.lap{position:relative}
+.lap .scr{position:relative;background:#0b0f22;border-radius:16px 16px 0 0;padding:12px 12px 0;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.lap .win{position:relative;aspect-ratio:1100/548;overflow:hidden;border-radius:6px 6px 0 0;background:#faf3ea}
+.lap .lv{position:absolute;left:0;top:26px;width:100%;height:calc(100% - 26px);object-fit:cover;object-position:top;display:block;background:#faf3ea}
+.lap [hidden]{display:none!important}
+.lap .base{height:16px;margin:0 -4%;background:linear-gradient(#cfd5e6,#9aa3bd);border-radius:0 0 14px 14px}
+.lap .url{position:absolute;top:0;left:0;right:0;height:26px;background:#eef1fb;display:flex;align-items:center;gap:6px;padding:0 10px;z-index:2}
+.lap .url i,.phn .notch{display:block}
+.lap .url i{width:8px;height:8px;border-radius:50%;background:#ff6058}.lap .url i:nth-child(2){background:#ffbd2e}.lap .url i:nth-child(3){background:#28c940}
+.lap .url span{margin-left:8px;font-size:12px;color:#4a5068;background:#fff;border-radius:5px;padding:2px 10px}
+.roll{position:absolute;left:0;top:26px;width:100%;max-width:none;animation:roll var(--t,20s) ease-in-out infinite alternate;will-change:transform}
+.phn .roll{top:0}
+.lap .roll img{display:block;width:100%;max-width:none}
+.lap .roll .ov{position:absolute;left:0;width:100%;display:block;object-fit:cover}
+.lap .lv.dark{object-fit:contain;background:#1b1d24}
+.win .fade{transition:opacity .45s ease}.win.sw .fade{opacity:0}
+.lap .show3{position:absolute;left:0;top:26px;width:100%;height:calc(100% - 26px)}
+.lap .show3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.04);transition:opacity .9s ease,transform 3.6s ease}
+.lap .show3 img.on{opacity:1;transform:none}
+.lap .dots3{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:3;background:rgba(7,16,71,.55);padding:6px 10px;border-radius:999px}
+.lap .dots3 i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);transition:all .3s}.lap .dots3 i.on{background:#fff;width:20px;border-radius:4px}
+.pbar{height:3px;background:rgba(255,255,255,.15);border-radius:2px;margin:-10px 0 22px;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:#9db3ff}
+.lap{transition:transform .2s ease-out;transform-style:preserve-3d}
+.win:hover .roll,.mwin:hover .roll{animation-play-state:paused}
+@keyframes roll{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-1 * var(--d,0px)))}}
+.phn{border-radius:34px;padding:9px;background:#0b0f22;box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 0 0 2px #2a3360;transform:translateY(24px)}
+.phn{width:210px}.phn .mwin{position:relative;width:100%;height:400px;overflow:hidden;border-radius:26px;background:#faf3ea}
+.phn .notch{position:absolute;top:8px;left:50%;width:70px;height:18px;margin-left:-35px;background:#0b0f22;border-radius:10px;z-index:2}
+.cap2{margin:40px 0 0;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
+.cap2 h3{color:#fff;font-size:22px}
+.cap2 p{margin:0;opacity:.85;max-width:62ch}
+.hint{font-size:13px;opacity:.7;margin-top:10px}
+@media(max-width:820px){.stage2{grid-template-columns:minmax(0,1fr)}.phn{display:none}}
+.marq{overflow:hidden;margin:0 calc(-1*max(5vw,16px)) 30px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq .track{display:flex;gap:18px;width:max-content;animation:marq 40s linear infinite}
+.marq:hover .track{animation-play-state:paused}
+.marq img{height:170px;width:auto;border-radius:12px;box-shadow:0 10px 24px rgba(7,16,71,.18);border:1px solid var(--line)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+.uxg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.uxh{font-size:22px;margin:0 0 16px}
+@media(max-width:1000px){.uxg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.uxc{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.uxc.big{grid-column:1/-1}
+.uxc{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}.uxc:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(7,16,71,.18)}
+.uxc .im{overflow:hidden}.uxc .im img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.uxc:hover .im img{transform:scale(1.05)}
+.card,.sc{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}.card:hover,.sc:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(7,16,71,.14)}
+.uxc .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:light-dark(#eef1fb,#161e40);border-bottom:1px solid var(--line)}
+.uxc .bar i{display:block;flex:none;width:10px;height:10px;border-radius:50%;background:#d7ddf3}
+.uxc .bar i:nth-child(1){background:#ff6058}.uxc .bar i:nth-child(2){background:#ffbd2e}.uxc .bar i:nth-child(3){background:#28c940}
+.uxc .bar span{margin-left:10px;font-size:13px;color:var(--mute);background:var(--card);border-radius:6px;padding:3px 10px;flex:1;max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uxc img{width:100%;height:auto;aspect-ratio:1000/493;object-fit:cover;object-position:top}
+.uxc.big img{aspect-ratio:1000/493}
+.uxc img.fit{object-fit:contain;background:#faf3ea}
+.uxc.big img.fit{aspect-ratio:1000/404}
+.uxc figcaption{padding:16px 20px 20px}
+.uxc h3{font-size:18px;margin-bottom:6px}
+.uxc p{margin:0 0 10px;color:var(--mute);font-size:15px}
+.uxc small{display:inline-block;font-size:13px;font-weight:600;color:var(--link);background:var(--pale);border-radius:6px;padding:4px 9px;margin:0 6px 6px 0}
+@media(max-width:760px){.uxg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ux" id="design"><div class="wrap">
+  <h2>UI/UX design for Real</h2>
+  <p class="lead">Pages I designed and built for therealfood.co in the brand's cream, red and bold type, from the homepage and shop to a recipe hub, blog posts, a contact page and landing pages for ads.</p>
+  <div class="show2" id="show2">
+    <div class="tabs" role="tablist" id="tabs2"></div>
+    <div class="pbar" aria-hidden="true"><i id="pbar"></i></div>
+    <div class="stage2">
+      <div class="lap"><div class="scr"><div class="win"><div class="url"><i></i><i></i><i></i><span id="url2">therealfood.co</span></div><video class="lv fade" id="lapvid" muted loop playsinline preload="none" hidden></video><div class="roll fade" id="rollbox"><img id="lapimg" alt=""></div></div></div><div class="base"></div></div>
+    </div>
+    <div class="cap2"><h3 id="cap2h"></h3><p id="cap2p"></p></div>
+    <p class="hint">Each page scrolls by itself, then moves to the next. Hover to pause.</p>
+  </div>
+  <h3 class="uxh">Close-ups</h3>
+  <div class="uxg" id="uxg"></div>
+  <p class="note" style="margin-top:18px">Built for The Real Food Co. during my internship. All screens are from therealfood.co, except the homepage hero draft, which is from the page builder.</p>
+</div></section>
+
+<style>
+.skills{background:var(--deep);color:#fff}
+.skills h2{color:#fff}
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sk div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px}
+.sk h3{font-size:17px;margin-bottom:12px;color:#9db3ff}
+.sk ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.sk li{font-size:14px;background:rgba(255,255,255,.1);border-radius:999px;padding:5px 12px}
+@media(max-width:900px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band skills" id="skills"><div class="wrap">
+  <h2>Skills and tools</h2>
+  <div class="sk" id="sk"></div>
+</div></section>
+
+<style>
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.tl div{border-top:3px solid var(--co);padding-top:16px}
+.tl small{color:var(--link);font-weight:600;font-size:14px}
+.tl h3{font-size:17px;margin:6px 0}
+.tl p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Education and other projects</h2>
+  <div class="tl">
+    <div><small>Oct 2023 – Feb 2027</small><h3>Universiti Kuala Lumpur</h3><p>Bachelor of Cybersecurity Technology with Honours. CGPA 3.25. Dean's List, March 2026 semester (GPA 3.58).</p></div>
+    <div><small>Mar 2026</small><h3>Physical security audit, RHB Centre</h3><p>Interviewed two staff, found 4 security gaps and presented fixes.</p></div>
+    <div><small>Mar 2026</small><h3>IoT robot car and fish feeder</h3><p>Arduino Uno and ESP32 builds with water level sensing and real-time alarms.</p></div>
+    <div><small>2024 – 2025</small><h3>Certificates</h3><p>Google IT Project Management. Computer Repairing and Maintenance, Program Latihan MADANI.</p></div>
+  </div>
+</div></section>
+
+<style>
+footer{color:#fff;background:radial-gradient(700px 400px at 90% 0%,#2f5bff 0,transparent 60%),linear-gradient(160deg,#0a1a8f,#071047)}
+footer h2{color:#fff;font-size:clamp(34px,5vw,56px)}
+footer p{opacity:.9;max-width:58ch;margin:0 0 26px;font-size:17px}
+footer small{display:block;margin-top:34px;opacity:.7;font-size:13px}
+</style>
+<footer class="band" id="contact"><div class="wrap">
+  <h2>Let's work together</h2>
+  <p>Open to Junior SOC Analyst, Application Security and IT Executive roles in the Klang Valley from February 2027.</p>
+  <div class="cta"><a class="btn solid" href="mailto:nurulnadiabatrisyia@gmail.com">nurulnadiabatrisyia@gmail.com</a><a class="btn" href="https://github.com/nadiabat25-cell/bankin_legacy">GitHub</a></div>
+  <small>Kuala Lumpur, Malaysia · References available on request</small>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shots=[['login','Secure login','Username and password, with emergency access for beneficiaries'],['ekyc','eKYC selfie check','Three selfies to verify identity at sign-up'],['home','Owner dashboard','Bank assets and beneficiaries in one place'],['admin','Admin dashboard','Pending eKYC approvals and inactive users'],['emergency','Emergency access','Beneficiaries verify identity before any release'],['otp','OTP password reset','Identity check, one-time code, then a strong password']];
+const gal=document.getElementById('gal');
+gal.innerHTML=shots.map(([f,t,d])=>`<figure><div class="ph2"><img src="img/${f}.jpg" alt="${esc(t)} screen" loading="lazy" width="420" height="582"></div><figcaption><b>${esc(t)}</b><span>${esc(d)}</span></figcaption></figure>`).join('');
+const step=d=>gal.scrollBy({left:d*(gal.firstElementChild.offsetWidth+20),behavior:'smooth'});
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+gal.tabIndex=0;gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+const cards=[
+['Sign-up welcome credit','New customers get RM10 credit when they register. A check stops the same person claiming again with a new email.','Abuse prevention'],
+['Referral and gift links','Personal token links and codes for a festive referral campaign and investor rewards, with server-side checks and tracking.','Secure tokens'],
+['Delivery scheduling','Exact delivery date and time window at checkout from production rules, public holidays and CSV postcode coverage.','Business rules'],
+['Trial and subscription plans','RM2 milk trial and Fed Plan subscriptions with automatic billing, weekly delivery orders and invoices.','Subscriptions'],
+['Staff-only order editing','CS can edit a paid order only after unlocking with their own staff ID and hashed PIN. Five wrong tries locks them out and every change is logged with a reason.','Access control'],
+['Live site support','Fixed a checkout phone number error and caching conflicts, traced email failures to hosting mail limits, and tested the site migration.','Troubleshooting']];
+document.getElementById('cards').innerHTML=cards.map(([h,p,t])=>`<article class="card"><h3>${esc(h)}</h3><p>${esc(p)}</p><small>${esc(t)}</small></article>`).join('');
+const pages=[
+{t:'Homepage',u:'therealfood.co',img:'full-home.jpg',ov:[['home-hero',0,486]],h:3729,p:'The live homepage: the hero slider steps through every range, then top picks, subscribe-and-save, customer reviews and the stores that stock Real.'},
+{t:'New hero (draft)',u:'Divi builder · draft',vid:'draft-hero',p:'My draft for the next homepage, built in the Divi builder: the bottle changes through all eight milks, then a floating product mosaic, plan prices and reviews. The code I wrote is on the right.'},
+{t:'Shop',u:'therealfood.co/shop',img:'full-shop.jpg',p:'Search and one-tap category filters for milk, yogurt, cheese, ghee and honey.'},
+{t:'Recipes',u:'therealfood.co/recipes',img:'full-recipes.jpg',ov:[['recipes-hero',0,452],['recipes-cards',1547,370]],h:1917,p:'A recipe hub: products spin on a 3D plate, recipe cards are filtered by mood, and a fanned card stack invites you to start cooking.'},
+{t:'Blog',seq:[['full-blog.jpg','therealfood.co/blog'],['full-milk.jpg','therealfood.co/blog · fresh milk'],['full-cottage.jpg','therealfood.co/blog · cottage cheese']],p:'The blog list, then two of the posts I designed: "Eight bottles" for the fresh milk range and "40g of protein" for the new cottage cheese.'},
+{t:'About us',u:'therealfood.co/about-us',img:'full-about.jpg',p:'The brand story: who Real is, what "0% Nonsense" means and how the milk gets from the dairy to the door.'},
+{t:'Contact us',u:'therealfood.co/contact-us',img:'full-contact.jpg',p:'WhatsApp and call buttons up top, a map with address, phone and email cards, a message form that sends to WhatsApp or email, and quick answers.'},
+{t:'RM1 trial page',u:'therealfood.co/rm1-milk-plan',img:'full-rm1.jpg',p:'An offer-first page for ad traffic: the RM1 offer, a clear "how you pay" breakdown, how the plan works, and FAQs.'}];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tabs=document.getElementById('tabs2'),vid=document.getElementById('lapvid'),box=document.getElementById('rollbox'),lap=document.getElementById('lapimg'),win=box.parentElement,pb=document.getElementById('pbar'),url=document.getElementById('url2');
+let cur=0,dur=20000,paused=false,user=false,el=0,seqI=0,speed=140;
+const ovs=()=>box.querySelectorAll('video.ov');
+const fit=()=>{const go=()=>{const d=Math.max(0,box.offsetHeight-win.clientHeight+26),t=Math.max(6,d/speed);box.style.setProperty('--d',d+'px');box.style.setProperty('--t',t+'s');box.style.animation='none';void box.offsetWidth;box.style.animation='';dur=t*2000;el=0;};lap.complete&&lap.naturalHeight?go():lap.addEventListener('load',go,{once:true});};
+const play=v=>{const pr=v.play();if(pr)pr.catch(()=>{})};
+const showImg=(src,u,alt,ov,h)=>{box.querySelectorAll('.ov').forEach(x=>x.remove());lap.src='img/'+src;lap.alt=alt;url.textContent=u;
+  (ov||[]).forEach(([v,top,hh])=>{const e=document.createElement('video');e.className='ov';e.muted=true;e.loop=true;e.playsInline=true;e.setAttribute('playsinline','');e.setAttribute('aria-hidden','true');e.poster='';e.src='vid/'+v+'.mp4';e.style.top=(top/h*100)+'%';e.style.height=(hh/h*100)+'%';box.appendChild(e);if(!RM)play(e)});fit();};
+const pick=k=>{cur=k;seqI=0;const P=pages[k];[...tabs.children].forEach((b,i)=>{b.classList.toggle('on',i===k);b.setAttribute('aria-selected',i===k)});
+  win.classList.add('sw');el=0;
+  setTimeout(()=>{vid.pause();vid.hidden=true;
+    if(P.vid){box.hidden=true;box.querySelectorAll('.ov').forEach(x=>x.remove());vid.hidden=false;vid.className='lv fade dark';vid.poster='vid/'+P.vid+'.jpg';vid.src='vid/'+P.vid+'.mp4';vid.setAttribute('aria-label',P.t+' screen recording');url.textContent=P.u;play(vid);dur=36000;}
+    else if(P.seq){box.hidden=false;speed=230;const [f,u]=P.seq[0];showImg(f,u,P.t+' page, full length');}
+    else{box.hidden=false;speed=140;showImg(P.img,P.u,P.t+' page, full length',P.ov,P.h);}
+    win.classList.remove('sw');},lap.src?250:0);
+  document.getElementById('cap2h').textContent=P.t;document.getElementById('cap2p').textContent=P.p;};
+const next=()=>{const P=pages[cur];if(P.seq&&seqI<P.seq.length-1){seqI++;win.classList.add('sw');setTimeout(()=>{const [f,u]=P.seq[seqI];showImg(f,u,P.t+' page '+(seqI+1));win.classList.remove('sw')},250);el=0;dur=1e9;return}
+  if(!user)pick((cur+1)%pages.length);else{el=dur}};
+win.addEventListener('mouseenter',()=>{paused=true;if(!vid.hidden)vid.pause();ovs().forEach(v=>v.pause())});
+win.addEventListener('mouseleave',()=>{paused=false;if(!vid.hidden)play(vid);if(!RM)ovs().forEach(play)});
+tabs.innerHTML=pages.map(({t},i)=>`<button type="button" role="tab" data-i="${i}">${esc(t)}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){user=true;pick(+b.dataset.i)}});
+pick(0);
+let last=performance.now();
+const tick=now=>{const dt=now-last;last=now;if(!paused&&!document.hidden)el+=dt;const P=pages[cur],n=P.seq?P.seq.length:1;pb.style.width=Math.min(100,((P.seq?seqI:0)+Math.min(1,el/dur))/n*100)+'%';if(!RM&&el>=dur&&dur<1e8)next();requestAnimationFrame(tick)};
+requestAnimationFrame(tick);
+addEventListener('resize',()=>{if(!box.hidden)fit()});
+const lp=document.querySelector('.lap');
+if(!RM&&matchMedia('(hover:hover)').matches){document.getElementById('show2').addEventListener('mousemove',e=>{const r=lp.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;lp.style.transform=`perspective(1400px) rotateY(${x*4}deg) rotateX(${-y*3}deg)`});document.getElementById('show2').addEventListener('mouseleave',()=>lp.style.transform='')}
+const ux=[
+['','ux-slides.jpg','therealfood.co','One slide per range','Cottage cheese, Tualang honey, lactose-free milk and mini yogurt cups each get their own headline and a single "Shop now".',['Hero slider','Copy']],
+['','ux-product.jpg','therealfood.co','Product page','Price, key facts and the button up front, with a waitlist button when stock runs out.',['Product UX']],
+['','ux-ghee.jpg','therealfood.co','Deepavali ghee campaign','A seasonal page for five flavours of bilona-style ghee.',['Campaign page']],
+['','ux-recipe-card.jpg','therealfood.co/recipes','Step-by-step recipe card','Ingredients on the left, steps you tick off on the right, and the Real product used.',['Interaction']],
+['','ux-trials.jpg','therealfood.co/rm1-milk-plan','Six trial pages, one layout','One landing page per milk, so each ad goes to a page that matches it.',['Landing pages','Ads']],
+['','ux-numbers.jpg','therealfood.co/blog','Big numbers, small tub','Four stat cards so the key facts land before anyone reads a paragraph.',['Information design']]];
+document.getElementById('uxg').innerHTML=ux.map(([c,img,url,h,p,t])=>`<figure class="uxc ${c}"><div class="bar"><i></i><i></i><i></i><span>${esc(url)}</span></div><div class="im"><img class="${['ux-trials.jpg','ux-slides.jpg'].includes(img)?'fit':''}" src="img/${img}" alt="${esc(h)} design" loading="lazy"></div><figcaption><h3>${esc(h)}</h3><p>${esc(p)}</p>${t.map(x=>`<small>${esc(x)}</small>`).join('')}</figcaption></figure>`).join('');
+const sk=[['Security testing',['OWASP ZAP','Burp Suite','Nessus','MobSF','Pentest-Tools.com']],['Security practice',['Vulnerability assessment','App security testing','Secure coding','Access control','AES-256 · SHA-256','OWASP Top 10']],['Programming',['PHP','JavaScript','HTML/CSS','Dart','Java','C++']],['Platforms',['WordPress','WooCommerce','Flutter','Firebase','SQLite','Android','GitHub']],['Ways of working',['AI-assisted development','Agile SDLC','User testing','Documentation for CS']],['Languages',['Bahasa Melayu (native)','English (fluent)']]];
+document.getElementById('sk').innerHTML=sk.map(([h,l])=>`<div><h3>${esc(h)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+if(!RM)setInterval(()=>{const im=document.querySelectorAll('.xf img');if(im.length<2)return;const k=[...im].findIndex(x=>x.classList.contains('on'));im[k].classList.remove('on');im[(k+1)%im.length].classList.add('on')},3500);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.band:not(.hero) h2,.band:not(.hero) .lead,.sc,.card,.uxc,.tl>div,.sk>div,.pcard,.show2,.meta').forEach(el=>{const sib=[...el.parentElement.children].indexOf(el);el.style.setProperty('--dl',Math.min(sib%3,2)*0.1+'s');el.classList.add('rv');io.observe(el)});
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);if(RM)return;const b=e.target,n=+b.dataset.n,f=b.dataset.f,sfx=b.dataset.s||'',t0=performance.now();
+  const run=now=>{const k=Math.min(1,(now-t0)/1400),v=1-Math.pow(1-k,3);if(f!==undefined){const a=+f;b.textContent=a+'→'+Math.round(a+(n-a)*v)}else b.textContent=Math.round(n*v)+sfx;if(k<1)requestAnimationFrame(run)};requestAnimationFrame(run)}),{threshold:.6});
+document.querySelectorAll('.figs b[data-n]').forEach(b=>cio.observe(b));
+}
+</script>
+</body>
+</html>
